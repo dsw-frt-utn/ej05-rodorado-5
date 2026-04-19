@@ -80,8 +80,8 @@ public class ConsoleView
         }
         (double, double) totalConsumos = Controlador.CalcularConsumos(vehiculos);
         DibujarLinea();
-        Console.WriteLine($"Total consumo Vehículos Eléctricos: {totalConsumos.Item1} kWh");
-        Console.WriteLine($"Total consumo Vehículos Combustible: {totalConsumos.Item2} Litros");
+        Console.WriteLine($"Total consumo Vehículos Eléctricos: {totalConsumos.Item1.ToString("0.00")} kWh");
+        Console.WriteLine($"Total consumo Vehículos Combustible: {totalConsumos.Item2.ToString("0.00")} Litros");
         DibujarLinea();
         Console.Write("\n");
         Console.Write("\n");
@@ -131,6 +131,8 @@ public class ConsoleView
             Console.Write("|");
             CentrarTexto(vehiculo.GetKmARecorrer().ToString(), out l, ancho - 1, false);
             Console.Write("".PadRight(ancho - 1 - l));
+
+            Console.Write("|\n");
         }
     }
 }
